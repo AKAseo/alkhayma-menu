@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2419">
+  <title>Al Khayma · Carta</title>
+  <meta name="claude:search" content="Carta digital de un restaurante marroquí para el móvil. Los clientes abren las secciones, añaden platos con más y menos, reciben una sugerencia con cuatro preguntas y enseñan el pedido con el total al camarero. Verde profundo, dorado y blanco, con arco marroquí y símbolos dorados por plato.">
+  <meta name="description" content="Restaurante Al Khayma · El sabor de Marruecos · Carta">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+</head>
+<body>
+
+  <!-- Splash: shown once per visit -->
+  <div id="splash" aria-hidden="true">
+    <svg class="splash-mask" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sg" cx="50%" cy="42%" r="75%">
+          <stop offset="0" stop-color="#1f5c41"/>
+          <stop offset=".5" stop-color="#0f3526"/>
+          <stop offset="1" stop-color="#061a11"/>
+        </radialGradient>
+        <mask id="arch-mask">
+          <rect width="100%" height="100%" fill="#fff"/>
+          <path id="arch-hole" fill="#000" d=""/>
+        </mask>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#sg)" mask="url(#arch-mask)"/>
+      <path id="arch-line" fill="none" stroke="#d4af5a" stroke-width="2" vector-effect="non-scaling-stroke" d=""/>
+    </svg>
+    <div class="splash-inner">
+      <svg class="logo splash-logo" viewBox="0 0 100 140"><use href="#logo"/></svg>
+      <div class="splash-name">AL KHAYMA</div>
+      <div class="splash-tag">El sabor de Marruecos</div>
+    </div>
+  </div>
+
+  <!-- Logo symbol (arch and star from the menu) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="logo" viewBox="0 0 100 140">
+        <path class="logo-arch" d="M10 134H22V64C22 46 33 37 42 30C46 27 49 21 50 9C51 21 54 27 58 30C67 37 78 46 78 64V134H90" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <g class="logo-star" fill="currentColor">
+          <path d="M50 59L52.6 51 50 43 47.4 51Z"/>
+          <path d="M50 59L52.6 51 50 43 47.4 51Z" transform="rotate(45 50 62)"/>
+          <path d="M50 59L52.6 51 50 43 47.4 51Z" transform="rotate(90 50 62)"/>
+          <path d="M50 59L52.6 51 50 43 47.4 51Z" transform="rotate(135 50 62)"/>
+          <path d="M50 59L52.6 51 50 43 47.4 51Z" transform="rotate(180 50 62)"/>
+          <path d="M50 59L52.6 51 50 43 47.4 51Z" transform="rotate(225 50 62)"/>
+          <path d="M50 59L52.6 51 50 43 47.4 51Z" transform="rotate(270 50 62)"/>
+          <path d="M50 59L52.6 51 50 43 47.4 51Z" transform="rotate(315 50 62)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="bg" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="stars"></div></div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio">
+      <svg class="logo" viewBox="0 0 100 140" aria-hidden="true"><use href="#logo"/></svg>
+      <span>Al Khayma</span>
+    </a>
+    <button type="button" class="pill-btn" data-help>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+      ¿Qué pido?
+    </button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <p class="kicker reveal-now">Restaurante</p>
+      <h1 class="hero-name"><span class="w"><span>Al</span></span> <span class="w"><span>Khayma</span></span></h1>
+      <p class="hero-tag">El sabor de Marruecos.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#carta">Ver la carta
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <button type="button" class="btn btn-ghost" data-help>¿No sabes qué pedir?</button>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><i></i>Desliza</div>
+    </section>
+
+    <section id="carta" class="carta" aria-label="Carta">
+      <div class="carta-head reveal">
+        <h2>La carta</h2>
+        <p>Toca una sección para abrirla.</p>
+      </div>
+      <div id="sections"></div>
+    </section>
+
+    <section class="contact reveal" aria-label="Contacto">
+      <h2>Contacto</h2>
+      <div class="contact-grid">
+        <a class="card-link" id="phone-link" href="#">
+          <span class="ci"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6.4 1.3 3.9-1.8 1.4a12 12 0 0 0 6.1 6.1l1.4-1.8 3.9 1.3.4 2.6c.1 1-.7 2-1.8 2A16.6 16.6 0 0 1 4.6 5.3c0-1.1 1-1.9 2-1.8z"/></svg></span>
+          <span><small>Teléfono</small><b id="phone-text"></b></span>
+        </a>
+        <a class="card-link" id="review-link" href="#" target="_blank" rel="noopener">
+          <span class="ci"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span>
+          <span><small>Google</small><b>Déjanos tu reseña</b></span>
+        </a>
+      </div>
+      <p class="fine">Pregunte a nuestro personal por la información de alérgenos.</p>
+    </section>
+
+    <footer class="foot">
+      <svg class="logo" viewBox="0 0 100 140" aria-hidden="true"><use href="#logo"/></svg>
+      <span>Al Khayma · El sabor de Marruecos</span>
+    </footer>
+  </main>
+
+  <!-- Bottom bar -->
+  <nav class="bar" aria-label="Pedido">
+    <button type="button" class="bar-btn ghost" id="btn-more">Pedir más</button>
+    <button type="button" class="bar-btn gold" id="btn-order">
+      <span>Mi pedido</span><span class="bar-total" id="bar-total"></span><span class="badge" id="badge">0</span>
+    </button>
+  </nav>
+
+  <!-- Order sheet -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="sheet-title">Tu pedido</h2>
+        <button type="button" class="x" id="sheet-close" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Helper pop-up -->
+  <div class="pop" id="pop" hidden>
+    <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+      <div id="pop-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
